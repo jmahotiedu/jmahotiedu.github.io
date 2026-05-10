@@ -1,6 +1,6 @@
 # Jared Mahotiere
 
-**Software Engineer** | .NET, Full-Stack, Data Engineering, Embedded Systems | Purdue EET '26
+**Software Engineer** | .NET, Full-Stack, Data Engineering, Embedded Systems | Purdue EET '26 (graduated)
 
 [LinkedIn](https://www.linkedin.com/in/jared-mahotiere) | [Portfolio](https://jmahotiedu.github.io/) | [GitHub](https://github.com/jmahotiedu) | [Resume (PDF)](https://github.com/jmahotiedu/jmahotiedu.github.io/raw/main/resumes/Jared_Mahotiere_Backend_Resume.pdf)
 
@@ -8,9 +8,9 @@
 
 ## About
 
-Software engineer graduating May 2026 from Purdue University (BS EET, Computer Engineering Technology). Two summers at **Nucor Corporation** building production .NET services, real-time operator dashboards, and automated reporting for steel manufacturing. Built and deployed four portfolio systems to AWS (ECS Fargate, Terraform IaC) with full health verification before teardown.
+Software engineer graduated May 2026 from Purdue University (BS EET, Computer Engineering Technology). Two summers at **Nucor Corporation** building production .NET services, real-time operator dashboards, and automated reporting for steel manufacturing. Built and deployed four portfolio systems to AWS (ECS Fargate, Terraform IaC) with full health verification before teardown.
 
-**Available for full-time roles starting May 2026.**
+**Available for full-time roles.**
 
 **Core strengths:**
 - **.NET and Full-Stack** -- Blazor dashboards, ASP.NET Core APIs, SQL Server optimization, Quartz.NET automation
@@ -117,7 +117,7 @@ Darlington, SC | May--Aug 2024, May--Aug 2025
 ## Education
 
 **Purdue University** -- B.S. Electrical Engineering Technology (Computer Engineering Technology)  
-Minor: Computer & IT | Certificate: Entrepreneurship & Innovation | Expected May 2026 | GPA: 3.18 (Semester Honors Fall 2025)
+Minor: Computer & IT | Certificate: Entrepreneurship & Innovation | May 2026 | GPA: 3.18 (Semester Honors Fall 2025)
 
 Relevant coursework: Embedded Digital Systems, Advanced Embedded Systems, DSP, Advanced DSP, Industrial Controls, DAQ, Wireless Communications, Systems Development, IT Architecture, Network Engineering.
 
@@ -136,5 +136,5 @@ Relevant coursework: Embedded Digital Systems, Advanced Embedded Systems, DSP, A
 
 Bear, DE | [jmahotie@purdue.edu](mailto:jmahotie@purdue.edu) | [LinkedIn](https://www.linkedin.com/in/jared-mahotiere)
 
-Open to software engineering, data engineering, full-stack, backend, and embedded systems roles starting May 2026.
+Open to software engineering, data engineering, full-stack, backend, and embedded systems roles.
 
