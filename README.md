@@ -96,7 +96,6 @@ Darlington, SC | May--Aug 2024, May--Aug 2025
 |------|----|---------|
 | **bloomberg/comdb2** | [#5743](https://github.com/bloomberg/comdb2/pull/5743) | SQLite security backports with source-build validation and published verification matrix |
 | **bloomberg/comdb2** | [#5731](https://github.com/bloomberg/comdb2/pull/5731) | JDBC metadata cursor isolation fix preventing iterator invalidation in getTables() |
-| **databricks/cli** | [#4504](https://github.com/databricks/cli/pull/4504) | Fixed non-bundle auth resolution for workspace commands with regression tests |
 | **databricks/databricks-sdk-py** | [#1258](https://github.com/databricks/databricks-sdk-py/pull/1258) | Config subclass attribute discovery fix for inherited ConfigAttribute fields |
 
 ---
