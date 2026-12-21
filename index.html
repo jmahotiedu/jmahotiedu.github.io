@@ -3,689 +3,520 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jared Mahotiere - Computer Engineering Technology</title>
-  <meta name="description" content="Computer engineering technology student at Purdue building across .NET industrial automation software, data pipelines, embedded firmware, and full-stack web systems. AWS portfolio deployments across ECS Fargate, ALB, RDS, ElastiCache, and Terraform." />
-  <meta property="og:title" content="Jared Mahotiere - Computer Engineering Technology" />
-  <meta property="og:description" content="Computer engineering technology student at Purdue building across .NET industrial automation software, data pipelines, embedded firmware, and full-stack web systems. AWS portfolio deployments across ECS Fargate, ALB, RDS, ElastiCache, and Terraform." />
+  <title>Jared Mahotiere - Software Engineer</title>
+  <meta name="description" content="Software engineer working in systems integration and test automation at Lockheed Martin. Projects in embedded firmware, C systems programming, test harnesses, and distributed systems." />
+  <link rel="canonical" href="https://jmahotiedu.github.io/" />
+  <meta property="og:title" content="Jared Mahotiere - Software Engineer" />
+  <meta property="og:description" content="Low-level and embedded systems, test automation and integration, and AI. Projects, open-source contributions, and experience." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jmahotiedu.github.io/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Jared Mahotiere - Computer Engineering Technology" />
-  <meta name="twitter:description" content="Computer engineering technology student at Purdue building across .NET industrial automation, data pipelines, embedded firmware, and full-stack systems. AWS deployments across retail forecasting, feature flags, and workflow orchestration." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="twitter:title" content="Jared Mahotiere - Software Engineer" />
+  <meta name="twitter:description" content="Low-level and embedded systems, test automation and integration, and AI." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#09090b" />
   <style>
     :root {
-      --bg: #0a0b0d;
-      --surface: #12141a;
-      --surface-hover: #1a1d26;
-      --text: #e8eaef;
-      --text-muted: #8b909a;
-      --accent: #00d4aa;
-      --accent-dim: rgba(0, 212, 170, 0.15);
-      --border: #252830;
-      --radius: 12px;
-      --font-sans: 'Outfit', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --bg: #09090b;
+      --text: #f5f5f7;
+      --text-2: #a1a1a8;
+      --text-3: #6e6e76;
+      --line: rgba(255, 255, 255, 0.09);
+      --card: rgba(255, 255, 255, 0.035);
+      --card-hover: rgba(255, 255, 255, 0.06);
+      --cyan: #64d2ff;
+      --violet: #a08cff;
+      --radius: 18px;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: dark; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
     body {
       margin: 0;
-      font-family: var(--font-sans);
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-size: 17px;
     }
-
-    /* Subtle grid background */
-    .page-bg {
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
-      background-size: 48px 48px;
+    /* Soft aurora behind the top of the page */
+    body::before {
+      content: "";
+      position: absolute; inset: 0 0 auto 0; height: 720px; z-index: -1;
+      background:
+        radial-gradient(60% 55% at 22% 0%, rgba(100, 210, 255, 0.13), transparent 70%),
+        radial-gradient(55% 50% at 82% 8%, rgba(160, 140, 255, 0.12), transparent 70%);
       pointer-events: none;
-      z-index: 0;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+    ::selection { background: rgba(100, 210, 255, 0.28); }
+
+    .skip { position: absolute; left: -999px; top: 0.5rem; background: #fff; color: #000; padding: 0.5rem 1rem; border-radius: 8px; z-index: 300; }
+    .skip:focus { left: 0.5rem; }
+
+    /* ---------- Top bar ---------- */
+    .bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(9, 9, 11, 0.72);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar-inner {
+      max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; height: 52px;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .wordmark { font-weight: 800; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+    .wordmark .short { display: none; }
+    .bar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.4rem; overflow-x: auto; scrollbar-width: none; }
+    .bar ul::-webkit-scrollbar { display: none; }
+    .bar li a { font-family: var(--mono); font-size: 0.8rem; color: var(--text-2); text-decoration: none; white-space: nowrap; transition: color 0.2s; }
+    .bar li a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wordmark .full { display: none; }
+      .wordmark .short { display: inline; }
+      .bar li.opt { display: none; }
     }
 
-    main { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    main { max-width: 720px; margin: 0 auto; padding: 0 1.25rem 3rem; }
 
-    /* ----- Nav ----- */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 1rem 0;
-      background: linear-gradient(to bottom, var(--bg) 60%, transparent);
-      backdrop-filter: blur(8px);
-    }
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--accent); }
-
-    /* ----- Hero ----- */
-    .hero {
-      min-height: 70vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 3rem 0 4rem;
-      text-align: center;
-    }
-    .hero .tag {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards;
-    }
-    .hero h1 {
-      font-size: clamp(2.2rem, 6vw, 3.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0 0 1rem;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.1s forwards;
-    }
-    .hero .sub {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 540px;
-      margin: 0 auto 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.2s forwards;
-    }
-    .hero .links {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.3s forwards;
-    }
-    .hero .links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 1.2rem;
-      border-radius: var(--radius);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .hero .links a.primary {
-      background: var(--accent);
-      color: var(--bg);
-    }
-    .hero .links a.secondary {
-      border: 1px solid var(--border);
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(4.5rem, 14vh, 8rem) 0 3rem; }
+    .eyebrow { font-family: var(--mono); font-size: 0.8rem; color: var(--cyan); letter-spacing: 0.02em; margin: 0 0 1.1rem; display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.5; }
+    .eyebrow .dot { flex: none; margin-top: 0.42em; }
+    @media (max-width: 420px) { .eyebrow { font-size: 0.72rem; } }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.6); animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(48, 209, 88, 0); } 100% { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0); } }
+    h1 {
+      font-size: clamp(2.8rem, 11vw, 5rem); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700; margin: 0 0 1.1rem;
       color: var(--text);
+      background: linear-gradient(180deg, #ffffff 25%, #8e8e96 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero .links a:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 212, 170, 0.2);
+    .focus { font-size: clamp(1.1rem, 3.6vw, 1.4rem); line-height: 1.4; color: var(--text-2); letter-spacing: -0.01em; max-width: 30ch; margin: 0 0 2rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.15rem; border-radius: 999px;
+      font-size: 0.93rem; font-weight: 500; text-decoration: none; border: 1px solid var(--line); color: var(--text);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
     }
-    .hero .links a.secondary:hover { border-color: var(--accent); box-shadow: none; }
+    .pill:hover { background: var(--card-hover); border-color: rgba(255, 255, 255, 0.2); }
+    .pill.solid { background: var(--text); color: #000; border-color: var(--text); }
+    .pill.solid:hover { background: #fff; transform: translateY(-1px); }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+    .trace { margin-top: 3rem; }
+    .trace canvas {
+      display: block; width: 100%; height: 96px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
     }
+    .trace p { font-family: var(--mono); font-size: 0.7rem; color: var(--text-3); letter-spacing: 0.06em; margin: 0.4rem 0 0; display: flex; justify-content: space-between; }
 
-    /* ----- Sections ----- */
-    section {
-      padding: 3.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    section:last-of-type { border-bottom: none; }
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-    section h2 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin: 0 0 1.5rem;
-    }
+    /* ---------- Sections ---------- */
+    section { padding: 3.5rem 0 0.5rem; scroll-margin-top: 4rem; }
+    h2 { display: flex; align-items: baseline; gap: 0.75rem; font-size: 1.9rem; font-weight: 650; letter-spacing: -0.03em; margin: 0 0 1.5rem; }
+    h2 .idx { font-family: var(--mono); font-size: 0.75rem; font-weight: 400; color: var(--text-3); letter-spacing: 0.08em; }
+    .lede { color: var(--text-2); font-size: 1.15rem; line-height: 1.6; letter-spacing: -0.01em; margin: 0; }
+    .lede strong { color: var(--text); font-weight: 600; }
 
-    /* Reveal on scroll */
-    section .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+    /* ---------- Cards ---------- */
+    .card, .row {
+      position: relative; display: block; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.35rem 1.4rem; overflow: hidden;
+      transition: border-color 0.25s, background 0.25s, transform 0.25s;
     }
-    section .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .card::before, .row::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(100, 210, 255, 0.11), transparent 45%);
     }
+    .card:hover, .row:hover { border-color: rgba(255, 255, 255, 0.2); background: var(--card-hover); }
+    .card:hover::before, .row:hover::before { opacity: 1; }
+    .kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin: 0 0 0.6rem; }
+    .card h3, .row h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
+    .card h3 a { text-decoration: none; }
+    .card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; } /* whole card is the link */
+    .arrow { display: inline-block; color: var(--text-3); margin-left: 0.2rem; transition: transform 0.25s, color 0.25s; }
+    .card:hover .arrow, .row:hover .arrow { transform: translate(3px, -3px); color: var(--text); }
+    .desc { color: var(--text-2); font-size: 0.97rem; line-height: 1.55; margin: 0; }
+    .stack { font-family: var(--mono); font-size: 0.72rem; color: var(--text-3); letter-spacing: 0.02em; margin: 0.9rem 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
 
-    /* ----- About ----- */
-    .about p {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 640px;
-      margin: 0;
-    }
-    .about p + p { margin-top: 0.85rem; }
-    .about ul {
-      margin: 0.9rem 0 0;
-      padding-left: 1.2rem;
-      max-width: 760px;
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
-    .about li { margin-bottom: 0.45rem; }
+    /* ---------- Experience ---------- */
+    .exp { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.5rem 1.5rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
+    .exp:last-child { border-bottom: 1px solid var(--line); }
+    .exp .when { font-family: var(--mono); font-size: 0.8rem; color: var(--text-3); padding-top: 0.2rem; }
+    .exp h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.4rem; }
+    .exp p { margin: 0 0 0.5rem; color: var(--text-2); font-size: 0.97rem; }
+    .exp p:last-child { margin-bottom: 0; }
+    .exp p strong { color: var(--text); font-weight: 600; }
+    @media (max-width: 640px) { .exp { grid-template-columns: 1fr; gap: 0.3rem; } }
 
-    /* ----- Experience ----- */
-    .exp-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      margin-bottom: 1rem;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .exp-item:hover {
-      border-color: var(--accent);
-      background: var(--surface-hover);
-    }
-    .exp-item h3 { font-size: 1.1rem; margin: 0 0 0.25rem; font-weight: 600; }
-    .exp-item .meta {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-    }
-    .exp-item ul {
-      margin: 0;
-      padding-left: 1.2rem;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-    .exp-item li { margin-bottom: 0.35rem; }
+    /* ---------- More projects ---------- */
+    details { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+    summary { cursor: pointer; list-style: none; padding: 1rem 0; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: var(--mono); color: var(--text-3); font-size: 1.2rem; transition: transform 0.25s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    .more { list-style: none; margin: 0; padding: 0; }
+    .more li { padding: 0.95rem 0; border-top: 1px solid var(--line); }
+    .more .name { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+    .more .name:hover { color: var(--cyan); }
+    .more .tech { font-family: var(--mono); font-size: 0.72rem; color: var(--text-3); margin-left: 0.6rem; }
+    .more p { margin: 0.25rem 0 0; color: var(--text-2); font-size: 0.93rem; }
+    .more p a { color: var(--text-2); text-underline-offset: 3px; }
+    .note { color: var(--text-3); font-size: 0.88rem; margin: 1rem 0 0; }
 
-    /* ----- Projects ----- */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1rem;
-    }
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-    }
-    .project-card h3 { font-size: 1rem; margin: 0 0 0.35rem; font-weight: 600; color: var(--text); }
-    .project-card .stack {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-    .project-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.5;
-    }
-    .project-card ul {
-      margin: 0.6rem 0 0;
-      padding-left: 1.1rem;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      line-height: 1.45;
-    }
-    .project-card li { margin-bottom: 0.3rem; }
-    .project-card .link-hint {
-      font-size: 0.8rem;
-      color: var(--accent);
-      margin-top: 0.5rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
+    /* ---------- Pull requests ---------- */
+    .rows { display: grid; gap: 0.7rem; }
+    .row { padding: 1.1rem 1.4rem 1.1rem 2.4rem; }
+    .row::after { content: ""; position: absolute; left: 1.15rem; top: 1.55rem; width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
+    .row[data-state="merged"]::after { background: #a371f7; box-shadow: 0 0 10px rgba(163, 113, 247, 0.6); }
+    .row[data-state="open"]::after { background: #3fb950; box-shadow: 0 0 10px rgba(63, 185, 80, 0.55); }
+    .row h3 { font-size: 1.02rem; margin: 0 0 0.15rem; }
+    .row .stack { margin: 0 0 0.45rem; }
+    .row .link-hint { display: none; }
 
-    /* ----- Skills ----- */
-    .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .skill {
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      background: var(--accent-dim);
-      color: var(--accent);
-      border: 1px solid rgba(0, 212, 170, 0.25);
-      transition: background 0.2s, transform 0.2s;
-    }
-    .skill:hover {
-      background: rgba(0, 212, 170, 0.25);
-      transform: scale(1.03);
-    }
-    .skill-cat { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; margin-top: 1rem; }
-    .skill-cat:first-child { margin-top: 0; }
+    /* ---------- Skills ---------- */
+    .skills { margin: 0; }
+    .skills div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; padding: 0.95rem 0; border-top: 1px solid var(--line); }
+    .skills div:last-child { border-bottom: 1px solid var(--line); }
+    .skills dt { font-family: var(--mono); font-size: 0.78rem; color: var(--text-3); padding-top: 0.15rem; }
+    .skills dd { margin: 0; color: var(--text); font-size: 0.98rem; min-width: 0; overflow-wrap: anywhere; }
+    .skills dd span { color: var(--text-3); margin: 0 0.1rem; }
+    @media (max-width: 640px) { .skills div { grid-template-columns: 1fr; gap: 0.2rem; } }
 
-    /* ----- Leadership ----- */
-    .lead-item {
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .lead-item:last-child { border-bottom: none; }
-    .lead-item h3 { font-size: 1rem; margin: 0 0 0.25rem; font-weight: 600; }
-    .lead-item .role { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); margin-bottom: 0.35rem; }
-    .lead-item p { font-size: 0.95rem; color: var(--text-muted); margin: 0; }
+    /* ---------- Education / contact ---------- */
+    .edu h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.25rem; letter-spacing: -0.01em; }
+    .edu .meta { font-family: var(--mono); font-size: 0.76rem; color: var(--text-3); margin: 0 0 0.6rem; }
+    .small-list { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+    .small-list li { padding: 0.8rem 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .small-list li:last-child { border-bottom: 1px solid var(--line); }
+    .small-list b { font-weight: 600; }
+    .small-list span { color: var(--text-3); font-family: var(--mono); font-size: 0.78rem; }
 
-    /* ----- Contact ----- */
-    .contact p { color: var(--text-muted); margin: 0 0 1rem; }
-    .contact .channels {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
+    .contact-links { display: grid; gap: 0; }
+    .contact-links a {
+      display: flex; justify-content: space-between; align-items: center; padding: 1.05rem 0; border-top: 1px solid var(--line);
+      font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; transition: color 0.2s, padding 0.25s;
     }
-    .contact .channels a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .contact .channels a:hover { text-decoration: underline; }
+    .contact-links a:last-child { border-bottom: 1px solid var(--line); }
+    .contact-links a span { font-family: var(--mono); font-size: 0.78rem; color: var(--text-3); font-weight: 400; letter-spacing: 0; }
+    .contact-links a:hover { color: var(--cyan); padding-left: 0.5rem; }
 
-    footer {
-      text-align: center;
-      padding: 2rem 0;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    footer { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; font-family: var(--mono); font-size: 0.72rem; color: var(--text-3); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+    /* ---------- Reveal on scroll (only when JS is running) ---------- */
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
   </style>
 </head>
 <body>
-  <div class="page-bg" aria-hidden="true"></div>
-  <main>
-    <nav>
-      <ul>
-        <li><a href="#about">Summary</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#cloud">Cloud</a></li>
-        <li><a href="#pr-contributions">PRs</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#leadership">Leadership</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <header class="hero">
-      <p class="tag">Computer Engineering Technology</p>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="wordmark" href="#top" aria-label="Jared Mahotiere, back to top"><span class="full">Jared Mahotiere</span><span class="short">JM</span></a>
+      <nav aria-label="Sections">
+        <ul>
+          <li class="opt"><a href="#about">About</a></li>
+          <li class="opt"><a href="#experience">Work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#pr-contributions">Open source</a></li>
+          <li class="opt"><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Associate Software Engineer, Lockheed Martin</p>
       <h1>Jared Mahotiere</h1>
-      <p class="sub">.NET and full-stack systems, data and ML engineering, embedded firmware. Shipped live AWS deployments across forecasting, feature flags, and workflow orchestration, plus core-mode Streaming ETL cloud delivery and production .NET services from Nucor internships.</p>
-      <div class="links">
-        <a class="primary" href="https://www.linkedin.com/in/jared-mahotiere" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="secondary" href="https://github.com/jmahotiedu/jmahotiedu.github.io/blob/main/README.md" target="_blank" rel="noopener">GitHub README</a>
-        <a class="secondary" href="resumes/Jared_Mahotiere_Backend_Resume.pdf?v=20260225" target="_blank" rel="noopener">Download Resume</a>
+      <p class="focus">Low-level and embedded systems, test automation and integration, and AI.</p>
+      <div class="pills">
+        <a class="pill solid" href="https://www.linkedin.com/in/jared-mahotiere" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill" href="https://github.com/jmahotiedu" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill" href="resumes/Jared_Mahotiere_Backend_Resume.pdf?v=20260225" target="_blank" rel="noopener">Resume</a>
       </div>
-    </header>
+      <div class="trace" aria-hidden="true">
+        <canvas id="trace"></canvas>
+        <p><span>telemetry-node</span><span>115200 8N1</span></p>
+      </div>
+    </div>
 
-    <section id="about" class="about">
-      <p class="section-label">Summary</p>
-      <h2>Focus</h2>
-      <p class="reveal">Graduating May 2026 from Purdue (BS EET, Computer Engineering Tech) with two summers at Nucor building production industrial automation software, real-time dashboards, and automated reporting systems in steel manufacturing.</p>
-      <p class="reveal"><strong>Available for full-time roles.</strong></p>
-      <ul class="reveal">
-        <li><strong>.NET &amp; Full-Stack:</strong> Blazor dashboards, SQL Server optimization, Quartz.NET automated reporting, VB-to-.NET migrations.</li>
-        <li><strong>Data Engineering:</strong> Kafka/Spark/Airflow pipelines, ML forecasting (XGBoost, Prophet), AWS deployments on ECS/ALB/RDS/ElastiCache.</li>
-        <li><strong>Embedded Systems:</strong> ESP32/FreeRTOS firmware, binary protocols, DSP, industrial controls.</li>
-        <li><strong>Systems Programming:</strong> Redis-like cache in C, distributed workflow orchestrator, POSIX networking.</li>
-      </ul>
+    <section id="about">
+      <h2><span class="idx">01</span>About</h2>
+      <p class="lede reveal">Associate Software Engineer at <strong>Lockheed Martin</strong> working in systems integration and test automation. Purdue Computer Engineering Technology graduate, previously two <strong>Nucor</strong> internships building production Blazor/.NET tooling for steel mill operations. Interested in low-level systems, embedded work, AI, and open source.</p>
     </section>
 
     <section id="experience">
-      <p class="section-label">Experience</p>
-      <h2>Work</h2>
-      <div class="exp-item reveal">
-        <h3>Nucor Corporation - Automation Engineering Intern</h3>
-        <p class="meta">Darlington, SC | May-Aug 2024; May-Aug 2025</p>
-        <ul>
-          <li>Developed and maintained Blazor/.NET real-time operator dashboards and robust back-end services, enhancing process transparency and improving steel production workflows.</li>
-          <li>Led system integration projects: scoped, specified, and coordinated implementation of new automation systems, ensuring seamless startup, cross-team adoption, and operational reliability.</li>
-          <li>Managed and analyzed production data in SQL Server/QMOS databases; developed optimized queries and recommended new tables/columns to support process improvement.</li>
-          <li>Built automated reporting and alert systems using Quartz.NET with real-time email notifications for maintenance and quality events, reducing manual monitoring and accelerating issue response.</li>
-          <li>Migrated legacy Visual Basic applications to .NET/Blazor, reducing technical debt and supporting future scalability/maintainability; utilized Git for code management across concurrent streams, peer code reviews, and codebase integrity.</li>
-          <li>Collaborated with production teams and led project meetings; conducted comprehensive testing and validation with multi-disciplinary stakeholders while prioritizing deliverables and shipping on time with high safety and quality standards.</li>
-        </ul>
+      <h2><span class="idx">02</span>Experience</h2>
+      <div class="exp reveal">
+        <div class="when">Aug 2026 - Present</div>
+        <div>
+          <h3>Associate Software Engineer, Lockheed Martin</h3>
+          <p>Systems integration and test automation, with a focus on AI and automation tooling.</p>
+        </div>
+      </div>
+      <div class="exp reveal">
+        <div class="when">2024 &middot; 2025</div>
+        <div>
+          <h3>Automation Software Engineer Intern, Nucor</h3>
+          <p><strong>2025</strong> Led automation integrations from spec to handoff and built production .NET/Blazor systems on SQL Server and Oracle, including a Visual Basic to C# migration.</p>
+          <p><strong>2024</strong> Built production Blazor/.NET dashboards and backend services, and automated alerts and reports with Quartz.NET.</p>
+        </div>
       </div>
     </section>
 
     <section id="projects">
-      <p class="section-label">Projects</p>
-      <h2>Selected Work</h2>
-      <div class="projects-grid">
-        <a href="https://github.com/jmahotiedu/wf-orch" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>workflow-orchestrator</h3>
-          <p class="stack">TypeScript | Node.js | Redis Streams | PostgreSQL | AWS ECS</p>
-          <p>Distributed workflow engine with DAG validation, Redis Streams dispatch, durable Postgres run/task state, idempotent retries, and dead-letter handling.</p>
-          <ul>
-            <li>Benchmarked at 25/25 successful runs in 15.94s (1.57 runs/s).</li>
-            <li>AWS deployment validated on ECS Fargate with ALB, RDS, and ElastiCache, then deprovisioned to manage cost.</li>
-            <li>Includes deterministic demo seeding and reproducible deploy/teardown scripts.</li>
-          </ul>
-          <span class="link-hint">GitHub &rarr;</span>
-        </a>
-        <a href="https://github.com/jmahotiedu/streaming-etl-pipeline" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>IoT Streaming ETL Pipeline</h3>
-          <p class="stack">Apache Kafka | PySpark | Airflow | Great Expectations | Terraform | AWS</p>
-          <p>Streaming ETL pipeline processing 100+ events/sec using Kafka and Spark Structured Streaming.</p>
-          <ul>
-            <li>Implements Bronze/Silver/Gold architecture, checkpointed recovery, and validation via Great Expectations.</li>
-            <li>Prometheus/Grafana observability with production-style metrics and alert coverage.</li>
-            <li>Infrastructure provisioned with Terraform on AWS (MSK, S3, VPC, ECR); currently deprovisioned to manage cost.</li>
-          </ul>
-          <span class="link-hint">GitHub &rarr;</span>
-        </a>
-        <a href="http://retail-forecast-alb-104304097.us-east-1.elb.amazonaws.com" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>Retail Sales Forecasting Dashboard</h3>
-          <p class="stack">Python | FastAPI | XGBoost | AWS ECS | Terraform | SQL</p>
-          <p>End-to-end ML forecasting platform deployed on AWS ECS Fargate.</p>
-          <ul>
-            <li>Achieved XGBoost R&sup2; = 0.91 and ~11% MAPE with production-oriented evaluation.</li>
-            <li>Backed by FastAPI inference, Streamlit UI, and Terraform-managed infrastructure.</li>
-            <li>Deployed live on AWS ECS Fargate with endpoint health verification (last verified Mar 2, 2026).</li>
-          </ul>
-          <span class="link-hint">Live Demo &rarr;</span>
-        </a>
-        <a href="https://github.com/jmahotiedu/feature-flag-platform" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>Feature Flag Platform</h3>
-          <p class="stack">TypeScript | Node.js | React | PostgreSQL | Redis | AWS ECS | Terraform</p>
-          <p>Multi-tenant feature flag control plane with deterministic rollout targeting, RBAC, idempotent writes, and publish/rollback workflows.</p>
-          <ul>
-            <li>Deployment was validated on AWS ECS Fargate behind ALB with RDS Postgres and ElastiCache Redis.</li>
-            <li>Currently deprovisioned to manage cost; reproducible with Terraform and deployment scripts.</li>
-          </ul>
-          <span class="link-hint">GitHub &rarr;</span>
-        </a>
-        <a href="https://github.com/jmahotiedu/cachekit" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>cachekit</h3>
-          <p class="stack">C (C11) | POSIX | TCP | RESP</p>
-          <p>Built a Redis-like in-memory cache server in C with a select-loop TCP engine; benchmark harness runs 10,000 SET/GET pairs per trial.</p>
-          <ul>
-            <li>Implemented Robin Hood hashing + approximate LRU eviction with O(1) average key access.</li>
-            <li>Added TTL expiration, RESP command parsing, and RDB snapshot load/save with ASan + Valgrind CI coverage.</li>
-          </ul>
-          <span class="link-hint">GitHub &rarr;</span>
-        </a>
-        <a href="https://jmahotiedu-help-westmoreland.vercel.app" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>Help Westmoreland</h3>
-          <p class="stack">Next.js 16 | React 19 | TypeScript | Tailwind v4</p>
-          <p>Shipped production disaster-relief platform with 3 intake flows (contact/volunteer/partner), donation integration, and accessibility-first UX.</p>
-          <ul>
-            <li>Implemented Donorbox + Formspree workflow plumbing and GA4 event instrumentation.</li>
-            <li>Built SEO baseline with JSON-LD, sitemap/robots automation, and Open Graph/Twitter cards.</li>
-          </ul>
-          <span class="link-hint">View Live &rarr;</span>
-        </a>
-        <a href="https://github.com/jmahotiedu/syncboard" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>syncboard</h3>
-          <p class="stack">Next.js 15 | Socket.io | PostgreSQL | Prisma | NextAuth</p>
-          <p>Built real-time collaborative Kanban with optimistic UI + Socket.IO sync for 4 mutation paths (create/move/update/delete).</p>
-          <ul>
-            <li>Implemented reconnect/offline handling, presence heartbeat tracking, and last-write-wins conflict merge logic.</li>
-            <li>Delivered REST endpoints with Zod validation on a Next.js + Prisma/Postgres + NextAuth stack.</li>
-          </ul>
-          <span class="link-hint">GitHub &rarr;</span>
-        </a>
-        <a href="https://github.com/jmahotiedu/telemetry-node" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>Telemetry Node</h3>
-          <p class="stack">ESP32 | FreeRTOS | C | Python</p>
-          <p>Built ESP32 telemetry logger streaming 25-byte UART frames (20-byte payload + CRC16) for 9 sensor fields with Python CSV decode tooling.</p>
-          <ul>
-            <li>Implemented fixed-rate FreeRTOS sampling for MPU6050 accel/gyro plus temperature and battery channels.</li>
-            <li>Added deterministic protocol fixtures and CI checks for firmware build + host decoder validation.</li>
-          </ul>
-          <span class="link-hint">GitHub &rarr;</span>
-        </a>
-      
+      <h2><span class="idx">03</span>Projects</h2>
+      <div class="grid">
+        <article class="card reveal">
+          <p class="kicker">Test automation</p>
+          <h3><a href="https://github.com/jmahotiedu/flight-test-lab" target="_blank" rel="noopener">flight-test-lab</a><span class="arrow" aria-hidden="true">&nearr;</span></h3>
+          <p class="desc">Synthetic hardware-in-the-loop-style test lab. A pytest harness launches Python and C++ device simulators, runs requirements-linked nominal, timing, malformed-input, and recovery tests, and keeps logs and JUnit results as evidence.</p>
+          <p class="stack">Python &middot; pytest &middot; C++ &middot; CMake &middot; TCP/JSON &middot; CI</p>
+        </article>
+        <article class="card reveal">
+          <p class="kicker">Systems</p>
+          <h3><a href="https://github.com/jmahotiedu/cachekit" target="_blank" rel="noopener">cachekit</a><span class="arrow" aria-hidden="true">&nearr;</span></h3>
+          <p class="desc">Redis-compatible in-memory cache server in C with a select-loop TCP engine, Robin Hood hashing, approximate LRU eviction, TTLs, and RDB-style snapshots. CI runs AddressSanitizer and Valgrind.</p>
+          <p class="stack">C11 &middot; POSIX &middot; TCP &middot; RESP</p>
+        </article>
+        <article class="card reveal">
+          <p class="kicker">Embedded</p>
+          <h3><a href="https://github.com/jmahotiedu/telemetry-node" target="_blank" rel="noopener">telemetry-node</a><span class="arrow" aria-hidden="true">&nearr;</span></h3>
+          <p class="desc">Fixed-rate IMU, temperature, and battery logger streaming CRC16-protected binary frames over UART, with a Python decoder and deterministic protocol fixtures checked in CI.</p>
+          <p class="stack">ESP32 &middot; FreeRTOS &middot; C &middot; Python</p>
+        </article>
+        <article class="card reveal">
+          <p class="kicker">Distributed systems</p>
+          <h3><a href="https://github.com/jmahotiedu/wf-orch" target="_blank" rel="noopener">workflow-orchestrator</a><span class="arrow" aria-hidden="true">&nearr;</span></h3>
+          <p class="desc">Workflow engine with DAG validation, durable run state, idempotent retries, and dead-letter handling. Benchmarked at 25/25 successful runs in 15.94 s.</p>
+          <p class="stack">TypeScript &middot; Redis Streams &middot; PostgreSQL &middot; Terraform</p>
+        </article>
       </div>
+
+      <details class="reveal">
+        <summary>More projects</summary>
+        <ul class="more">
+          <li>
+            <a class="name" href="https://github.com/jmahotiedu/streaming-etl-pipeline" target="_blank" rel="noopener">Streaming ETL Pipeline</a><span class="tech">Kafka &middot; PySpark &middot; Airflow &middot; Terraform</span>
+            <p>Bronze/Silver/Gold streaming pipeline with checkpointed recovery and Great Expectations validation.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/jmahotiedu/retail-forecast-dashboard" target="_blank" rel="noopener">Retail Forecast Dashboard</a><span class="tech">Python &middot; FastAPI &middot; XGBoost &middot; Streamlit</span>
+            <p>Weekly store-level sales forecasting and customer segmentation (R&sup2; 0.91, about 11% MAPE).</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/jmahotiedu/feature-flag-platform" target="_blank" rel="noopener">Feature Flag Platform</a><span class="tech">TypeScript &middot; React &middot; PostgreSQL &middot; Redis</span>
+            <p>Multi-tenant control plane with deterministic rollout targeting, RBAC, and publish/rollback workflows.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/jmahotiedu/clickshield" target="_blank" rel="noopener">ClickShield</a><span class="tech">TypeScript &middot; Chromium MV3</span>
+            <p>Ad and tracker blocker with opt-in click-hijack and pop-under protection, covered by Vitest and Playwright tests. Development build, not published to a store.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/jmahotiedu/rift" target="_blank" rel="noopener">rift</a><span class="tech">Python</span>
+            <p>Tree-walking interpreter with closures, classes, inheritance, and a REPL.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/jmahotiedu/syncboard" target="_blank" rel="noopener">syncboard</a><span class="tech">Next.js &middot; Socket.IO &middot; Prisma</span>
+            <p>Real-time collaborative Kanban with optimistic UI and reconnect handling.</p>
+          </li>
+          <li>
+            <a class="name" href="https://jmahotiedu-help-westmoreland.vercel.app" target="_blank" rel="noopener">Help Westmoreland</a><span class="tech">Next.js &middot; TypeScript &middot; Tailwind</span>
+            <p>Disaster-relief site with volunteer, partner, and contact intake flows and donation integration. <a href="https://github.com/jmahotiedu/help-westmoreland" target="_blank" rel="noopener">Source</a></p>
+          </li>
+        </ul>
+      </details>
+      <p class="note">AWS demos for the orchestrator, feature flags, ETL, and forecasting projects were torn down to save cost. Terraform and deploy scripts are in each repo.</p>
     </section>
-    <section id="cloud">
-      <p class="section-label">Cloud</p>
-      <h2>Deployment Status</h2>
-      <div class="projects-grid">
-        <a href="http://retail-forecast-alb-104304097.us-east-1.elb.amazonaws.com" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>Retail Forecast Dashboard</h3>
-          <p class="stack">Status: Live | Verified: Mar 2, 2026</p>
-          <p>ECS Fargate service behind ALB with Terraform-managed AWS infrastructure.</p>
-          <ul>
-            <li>Endpoint checks: <code>/</code>, <code>/docs</code>, and <code>/api/health</code> returned HTTP 200.</li>
-            <li>Stack: ECS, ALB, ECR, CloudWatch, Terraform.</li>
-          </ul>
-          <span class="link-hint">Open Endpoint &rarr;</span>
-        </a>
-        <a href="https://github.com/jmahotiedu/feature-flag-platform" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>Feature Flag Platform</h3>
-          <p class="stack">Status: Deprovisioned | Last Verified: Feb 19, 2026</p>
-          <p>Control-plane API and admin UI were validated on ECS Fargate with managed data stores.</p>
-          <ul>
-            <li>Historical checks: <code>/api/health</code>, <code>/api/flags</code>, and <code>/api/tenants/tenant-a/quotas</code> returned HTTP 200.</li>
-            <li>Stack: ECS, ALB, RDS Postgres, ElastiCache Redis, ECR, Terraform.</li>
-            <li>Deprovisioned after verification to manage cost; redeploy is scripted.</li>
-          </ul>
-          <span class="link-hint">View Repo &rarr;</span>
-        </a>
-        <a href="https://github.com/jmahotiedu/wf-orch" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>Workflow Orchestrator</h3>
-          <p class="stack">Status: Deprovisioned | Last Verified: Feb 19, 2026</p>
-          <p>API, worker, and UI services were validated on ECS Fargate behind ALB.</p>
-          <ul>
-            <li>Historical checks: <code>/api/health</code> and <code>/api/workflows</code> returned HTTP 200; seed create/trigger flow succeeded.</li>
-            <li>Stack: ECS, ALB, RDS Postgres, ElastiCache Redis, ECR, Terraform.</li>
-            <li>Deprovisioned after verification to manage cost; redeploy is scripted.</li>
-          </ul>
-          <span class="link-hint">View Repo &rarr;</span>
-        </a>
-        <a href="https://github.com/jmahotiedu/streaming-etl-pipeline" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>Streaming ETL Pipeline</h3>
-          <p class="stack">Status: Deprovisioned | Last Verified: Feb 19, 2026</p>
-          <p>Core infrastructure and shell path were validated; full managed services remain entitlement-gated.</p>
-          <ul>
-            <li>Core mode scope: MSK, S3 medallion buckets, VPC, ECR.</li>
-            <li>Historical check: shell path on ECS Fargate + ALB returned HTTP 200.</li>
-            <li>Full mode: EMR/MWAA/Redshift pending account service subscription enablement.</li>
-            <li>Deprovisioned after verification to manage cost; redeploy is scripted.</li>
-          </ul>
-          <span class="link-hint">View Repo &rarr;</span>
-        </a>
-      </div>
-      <p class="reveal" style="margin-top: 1rem; color: var(--text-muted); font-size: 0.95rem;">
-        Cost guardrails (updated Feb 25, 2026): retail-only keep-list by default, automated daily inventory/cost checks, and AWS budget/anomaly alerts configured through repo automation.
-      </p>
-    </section>
+
     <section id="pr-contributions">
-      <p class="section-label">Contributions</p>
-      <h2>Pull Request Contributions</h2>
-      <div class="projects-grid">
-        <a href="https://github.com/sipeed/picoclaw/pull/213" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>PicoClaw - Open Source Contributor (PR #213)</h3>
+      <h2><span class="idx">04</span>Open source</h2>
+      <div class="rows">
+        <a href="https://github.com/sipeed/picoclaw/pull/213" target="_blank" rel="noopener" class="row reveal">
+          <h3>sipeed/picoclaw #213 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="stack">Go | Provider Architecture | +1,798/-774 | State: Merged</p>
-          <p>Merged provider protocol-family refactor with compatibility adapters, shared protocol typing, and expanded auth/routing test coverage across 11 files.</p>
-          <span class="link-hint">Pull Request &rarr;</span>
+          <p class="desc">Provider protocol-family refactor with compatibility adapters, shared protocol typing, and expanded auth and routing tests.</p>
+          <span class="link-hint">Pull request</span>
         </a>
-        <a href="https://github.com/sipeed/picoclaw/pull/56" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>PicoClaw - Open Source Contributor (PR #56)</h3>
+        <a href="https://github.com/sipeed/picoclaw/pull/56" target="_blank" rel="noopener" class="row reveal">
+          <h3>sipeed/picoclaw #56 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="stack">Go | OAuth Device Flow | State: Merged</p>
-          <p>Merged device-code auth interval parsing fix for string/integer polling values with targeted regression tests.</p>
-          <span class="link-hint">Pull Request &rarr;</span>
+          <p class="desc">Fixed device-code auth interval parsing for string and integer polling values, with regression tests.</p>
+          <span class="link-hint">Pull request</span>
         </a>
-        <a href="https://github.com/sipeed/picoclaw/pull/211" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>PicoClaw - Open Source Contributor (PR #211)</h3>
-          <p class="stack">Go | Security Hardening | +204/-27 | State: Closed</p>
-          <p>Follow-up contribution focused on security hardening and CI reliability improvements; related Telegram handling updates were submitted in PR #251, which was also closed.</p>
-          <span class="link-hint">Pull Request &rarr;</span>
-        </a>
-        <a href="https://github.com/bloomberg/comdb2/pull/5743" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>bloomberg/comdb2 (PR #5743)</h3>
-          <p class="stack">C/C++/SQL | SQLite Security Backports | State: Open</p>
-          <p>Backported targeted SQLite security fixes for issue #3904 with source-build validation, full harness runs, and a published verification matrix tied to reproducible test IDs.</p>
-          <span class="link-hint">Pull Request &rarr;</span>
-        </a>
-        <a href="https://github.com/bloomberg/comdb2/pull/5731" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>bloomberg/comdb2 (PR #5731)</h3>
-          <p class="stack">Java | JDBC Metadata | State: Open</p>
-          <p>Preserved active metadata result-set cursors by isolating version lookup from getTables() flow, preventing iterator invalidation during JDBC metadata access.</p>
-          <span class="link-hint">Pull Request &rarr;</span>
-        </a>
-        <a href="https://github.com/sipeed/picoclaw/pull/251" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>sipeed/picoclaw (PR #251)</h3>
-          <p class="stack">Go | Telegram Channel Reliability | +1,115/-88 | State: Closed</p>
-          <p>Fixed Telegram send failures for oversized outputs by chunking outbound messages, preserving placeholder-edit sequencing, and adding HTML/plain-text fallback tests for long payloads.</p>
-          <span class="link-hint">Pull Request &rarr;</span>
-        </a>
-        <a href="https://github.com/databricks/cli/pull/4504" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>databricks/cli (PR #4504)</h3>
-          <p class="stack">Go | Root Auth Resolution | State: Closed</p>
-          <p>Fixed non-bundle auth resolution so workspace commands no longer implicitly load bundle default targets; preserved explicit bundle behavior via <code>--target</code> and added regression tests.</p>
-          <span class="link-hint">Pull Request &rarr;</span>
-        </a>
-        <a href="https://github.com/databricks/databricks-sdk-py/pull/1258" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>databricks/databricks-sdk-py (PR #1258)</h3>
-          <p class="stack">Python | SDK Config Internals | State: Open</p>
-          <p>Fixed Config subclass attribute discovery and caching so inherited ConfigAttribute fields resolve consistently, with regression coverage for inheritance paths.</p>
-          <span class="link-hint">Pull Request &rarr;</span>
-        </a>
-        <a href="https://github.com/google/langextract/pull/359" target="_blank" rel="noopener" class="project-card reveal">
-          <h3>google/langextract (PR #359)</h3>
+        <a href="https://github.com/google/langextract/pull/359" target="_blank" rel="noopener" class="row reveal">
+          <h3>google/langextract #359 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="stack">Python | Gemini Batch Cache | State: Merged</p>
-          <p>Stabilized cache-key hashing by supporting Enum and dataclass serialization in request signatures, removing a crash path in batch processing.</p>
-          <span class="link-hint">Pull Request &rarr;</span>
+          <p class="desc">Stabilized cache-key hashing for Enum and dataclass serialization, removing a crash path in batch processing.</p>
+          <span class="link-hint">Pull request</span>
         </a>
-      
+        <a href="https://github.com/bloomberg/comdb2/pull/5743" target="_blank" rel="noopener" class="row reveal">
+          <h3>bloomberg/comdb2 #5743 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
+          <p class="stack">C/C++/SQL | SQLite Security Backports | State: Open</p>
+          <p class="desc">Backported targeted SQLite security fixes with source-build validation and a published verification matrix.</p>
+          <span class="link-hint">Pull request</span>
+        </a>
+        <a href="https://github.com/bloomberg/comdb2/pull/5731" target="_blank" rel="noopener" class="row reveal">
+          <h3>bloomberg/comdb2 #5731 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
+          <p class="stack">Java | JDBC Metadata | State: Open</p>
+          <p class="desc">Isolated version lookup from getTables() so active metadata result-set cursors are no longer invalidated.</p>
+          <span class="link-hint">Pull request</span>
+        </a>
+        <a href="https://github.com/databricks/databricks-sdk-py/pull/1258" target="_blank" rel="noopener" class="row reveal">
+          <h3>databricks/databricks-sdk-py #1258 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
+          <p class="stack">Python | SDK Config Internals | State: Open</p>
+          <p class="desc">Fixed Config subclass attribute discovery so inherited ConfigAttribute fields resolve consistently, with regression tests.</p>
+          <span class="link-hint">Pull request</span>
+        </a>
       </div>
     </section>
+
     <section id="skills">
-      <p class="section-label">Skills</p>
-      <h2>Tech</h2>
+      <h2><span class="idx">05</span>Skills</h2>
+      <dl class="skills reveal">
+        <div><dt>Languages</dt><dd>C <span>/</span> C# <span>/</span> Python <span>/</span> TypeScript <span>/</span> Java</dd></div>
+        <div><dt>Embedded and systems</dt><dd>ESP32 <span>/</span> FreeRTOS <span>/</span> UART, I2C <span>/</span> Binary protocols <span>/</span> POSIX, TCP</dd></div>
+        <div><dt>Test and integration</dt><dd>pytest <span>/</span> xUnit <span>/</span> CMake, CTest <span>/</span> GitHub Actions</dd></div>
+        <div><dt>Data and AI</dt><dd>pandas <span>/</span> scikit-learn <span>/</span> XGBoost <span>/</span> Kafka <span>/</span> PySpark <span>/</span> Airflow</dd></div>
+        <div><dt>Backend and cloud</dt><dd>.NET, Blazor <span>/</span> SQL Server <span>/</span> PostgreSQL <span>/</span> Redis <span>/</span> Docker <span>/</span> Terraform <span>/</span> AWS</dd></div>
+      </dl>
+    </section>
+
+    <section id="education" class="edu">
+      <h2><span class="idx">06</span>Education</h2>
       <div class="reveal">
-        <p class="skill-cat">Languages</p>
-        <div class="skills-wrap">
-          <span class="skill">C#</span><span class="skill">TypeScript</span><span class="skill">Java</span><span class="skill">Python</span><span class="skill">C</span>
-        </div>
-        <p class="skill-cat">Frontend</p>
-        <div class="skills-wrap">
-          <span class="skill">Next.js</span><span class="skill">React</span><span class="skill">Tailwind</span><span class="skill">Accessibility</span><span class="skill">SEO</span>
-        </div>
-        <p class="skill-cat">Data</p>
-        <div class="skills-wrap">
-          <span class="skill">pandas</span><span class="skill">scikit-learn</span><span class="skill">XGBoost</span><span class="skill">Prophet</span><span class="skill">PySpark</span><span class="skill">Kafka</span><span class="skill">Airflow</span><span class="skill">Redshift</span><span class="skill">Great Expectations</span><span class="skill">Streamlit</span>
-        </div>
-        <p class="skill-cat">Backend / DB</p>
-        <div class="skills-wrap">
-          <span class="skill">.NET (ASP.NET Core, Blazor)</span><span class="skill">REST APIs</span><span class="skill">SQL Server</span><span class="skill">PostgreSQL</span><span class="skill">Prisma</span><span class="skill">Redis</span><span class="skill">NextAuth</span><span class="skill">Socket.io</span>
-        </div>
-        <p class="skill-cat">Cloud / DevOps</p>
-        <div class="skills-wrap">
-          <span class="skill">AWS (ECS, ALB, RDS, ElastiCache, S3, ECR, MSK)</span><span class="skill">Terraform</span><span class="skill">Docker</span><span class="skill">GitHub Actions</span>
-        </div>
-        <p class="skill-cat">Embedded</p>
-        <div class="skills-wrap">
-          <span class="skill">ESP32</span><span class="skill">FreeRTOS</span><span class="skill">I2C</span><span class="skill">ADC</span><span class="skill">Binary Protocols</span>
-        </div>
-        <p class="skill-cat">Testing</p>
-        <div class="skills-wrap">
-          <span class="skill">xUnit</span><span class="skill">pytest</span><span class="skill">Great Expectations</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="education">
-      <p class="section-label">Education</p>
-      <h2>Academics</h2>
-      <div class="exp-item reveal">
         <h3>Purdue University</h3>
-        <p class="meta">B.S. Electrical Engineering Technology, Computer Engineering Technology | Minor: Computer &amp; IT | Certificate: Entrepreneurship &amp; Innovation | May 2026</p>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;"><strong>Relevant Coursework:</strong> Embedded Digital Systems, Advanced Embedded Digital Systems (in progress), DSP, Advanced DSP, Industrial Controls, DAQ, Wireless Communications, Systems Development, IT Architecture, Network Engineering, Electronic Prototype Development, Concurrent Digital Systems</p>
+        <p class="meta">B.S. Electrical Engineering Technology (Computer Engineering Technology) &middot; Minor: Computer &amp; IT &middot; May 2026</p>
+        <p class="desc">Coursework: Embedded Digital Systems, Advanced Embedded Digital Systems, DSP, Industrial Controls, Systems Development, Network Engineering.</p>
+        <ul class="small-list">
+          <li><b>Delta Tau Delta</b><span>DEI Chair, Aug 2024 - Present</span></li>
+          <li><b>National Society of Black Engineers</b><span>Member, Sep 2022 - Present</span></li>
+        </ul>
       </div>
     </section>
 
-    <section id="leadership">
-      <p class="section-label">Leadership</p>
-      <h2>Beyond Code</h2>
-      <div class="lead-item reveal">
-        <p class="role">Delta Tau Delta | DEI Chair</p>
-        <h3>Aug 2024 - Present</h3>
-        <p>Launched mentorship and campus programs; created repeatable onboarding and engagement playbooks.</p>
-      </div>
-      <div class="lead-item reveal">
-        <p class="role">National Society of Black Engineers (NSBE) | Member</p>
-        <h3>Sep 2022 - Present</h3>
-        <p>Team-based engineering projects in C#, Java, and Python; supported recruiting and community initiatives.</p>
+    <section id="contact">
+      <h2><span class="idx">07</span>Contact</h2>
+      <div class="contact-links reveal">
+        <a href="https://www.linkedin.com/in/jared-mahotiere" target="_blank" rel="noopener">LinkedIn <span>linkedin.com/in/jared-mahotiere</span></a>
+        <a href="https://github.com/jmahotiedu" target="_blank" rel="noopener">GitHub <span>github.com/jmahotiedu</span></a>
+        <a href="resumes/Jared_Mahotiere_Backend_Resume.pdf?v=20260225" target="_blank" rel="noopener">Resume <span>PDF</span></a>
+        <a href="mailto:jmahotie@purdue.edu">Email <span>jmahotie@purdue.edu</span></a>
       </div>
     </section>
-
-    <section id="contact" class="contact">
-      <p class="section-label">Contact</p>
-      <h2>Get in Touch</h2>
-      <p class="reveal">Bear, DE | Open to software engineering, data engineering, full-stack, and embedded systems roles.</p>
-      <div class="channels reveal">
-        <a href="https://www.linkedin.com/in/jared-mahotiere" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/jmahotiedu/jmahotiedu.github.io/blob/main/README.md" target="_blank" rel="noopener">GitHub README</a>
-        <a href="https://github.com/jmahotiedu/jmahotiedu.github.io/raw/main/resumes/Jared_Mahotiere_Backend_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        <a href="mailto:jmahotie@purdue.edu">jmahotie@purdue.edu</a>
-      </div>
-    </section>
-
-    <footer>
-      <p>&copy; 2026 Jared Mahotiere. Built with HTML, CSS &amp; JS.</p>
-    </footer>
   </main>
+
+  <footer>
+    <span>&copy; 2026 Jared Mahotiere</span>
+    <span>Hand-built HTML, CSS, and a little JS</span>
+  </footer>
 
   <script>
     (function () {
-      const observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) e.target.classList.add('visible');
+      var root = document.documentElement;
+      var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Tag each pull-request row with its state (read from the card text, so it
+         stays correct whenever the PR-status sync updates "State: ..."). */
+      try {
+        document.querySelectorAll("a.row").forEach(function (el) {
+          var m = /State:\s*(Merged|Open|Closed)/i.exec(el.textContent);
+          if (m) el.setAttribute("data-state", m[1].toLowerCase());
+        });
+      } catch (e) {}
+
+      /* Cursor spotlight on cards */
+      if (window.matchMedia && matchMedia("(hover: hover)").matches) {
+        document.querySelectorAll(".card, .row").forEach(function (el) {
+          el.addEventListener("pointermove", function (e) {
+            var r = el.getBoundingClientRect();
+            el.style.setProperty("--mx", e.clientX - r.left + "px");
+            el.style.setProperty("--my", e.clientY - r.top + "px");
           });
-        },
-        { rootMargin: '0px 0px -60px 0px', threshold: 0.1 }
-      );
-      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+        });
+      }
+
+      /* Reveal on scroll. Content stays visible if anything here fails. */
+      try {
+        var items = document.querySelectorAll(".reveal");
+        if (!reduce && "IntersectionObserver" in window) {
+          root.classList.add("js");
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+            });
+          }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+          items.forEach(function (el, i) {
+            el.style.transitionDelay = (i % 2) * 60 + "ms";
+            io.observe(el);
+          });
+        }
+      } catch (e) { root.classList.remove("js"); }
+
+      /* Hero: a live telemetry trace (nod to the ESP32 project) */
+      var c = document.getElementById("trace");
+      if (!c || !c.getContext) return;
+      var ctx = c.getContext("2d");
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = 0, h = 0, raf = 0, last = 0, visible = true;
+
+      function size() {
+        var r = c.getBoundingClientRect();
+        w = r.width; h = r.height;
+        c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function wave(x, t) {
+        var u = x / w;
+        return h / 2 + Math.sin(u * 9 + t * 1.1) * h * 0.2 + Math.sin(u * 23 - t * 1.9) * h * 0.07 + Math.sin(u * 51 + t * 3.1) * h * 0.02;
+      }
+      function draw(t) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = "rgba(255,255,255,0.05)"; ctx.lineWidth = 1; ctx.beginPath();
+        for (var gx = 0; gx <= w; gx += 40) { ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, h); }
+        for (var gy = 0; gy <= 4; gy++) { var yy = Math.round(gy * h / 4) + 0.5; ctx.moveTo(0, yy); ctx.lineTo(w, yy); }
+        ctx.stroke();
+        var g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, "rgba(100,210,255,0.95)"); g.addColorStop(1, "rgba(160,140,255,0.95)");
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineJoin = "round";
+        ctx.shadowColor = "rgba(100,210,255,0.55)"; ctx.shadowBlur = 8;
+        ctx.beginPath();
+        for (var x = 0; x <= w; x += 2) { var y = wave(x, t); if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+        ctx.stroke(); ctx.shadowBlur = 0;
+      }
+      function loop(ts) {
+        raf = requestAnimationFrame(loop);
+        if (ts - last < 33) return; /* ~30 fps */
+        last = ts; draw(ts / 1000);
+      }
+      function start() { if (!raf && visible && !reduce && !document.hidden) raf = requestAnimationFrame(loop); }
+      function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+      size(); draw(2);
+      window.addEventListener("resize", function () { size(); draw(2); });
+      if (!reduce) {
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(c);
+        }
+        document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+        start();
+      }
     })();
   </script>
 </body>
