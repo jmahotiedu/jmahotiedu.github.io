@@ -24,9 +24,8 @@
       --line: rgba(255, 255, 255, 0.09);
       --card: rgba(255, 255, 255, 0.035);
       --card-hover: rgba(255, 255, 255, 0.06);
-      --cyan: #64d2ff;
-      --violet: #a08cff;
-      --radius: 18px;
+      --accent: #6cb2ff;
+      --radius: 12px;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
       --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     }
@@ -47,18 +46,9 @@
       -moz-osx-font-smoothing: grayscale;
       font-size: 17px;
     }
-    /* Soft aurora behind the top of the page */
-    body::before {
-      content: "";
-      position: absolute; inset: 0 0 auto 0; height: 720px; z-index: -1;
-      background:
-        radial-gradient(60% 55% at 22% 0%, rgba(100, 210, 255, 0.13), transparent 70%),
-        radial-gradient(55% 50% at 82% 8%, rgba(160, 140, 255, 0.12), transparent 70%);
-      pointer-events: none;
-    }
     a { color: inherit; }
-    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
-    ::selection { background: rgba(100, 210, 255, 0.28); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    ::selection { background: rgba(108, 178, 255, 0.3); }
 
     .skip { position: absolute; left: -999px; top: 0.5rem; background: #fff; color: #000; padding: 0.5rem 1rem; border-radius: 8px; z-index: 300; }
     .skip:focus { left: 0.5rem; }
@@ -91,16 +81,11 @@
 
     /* ---------- Hero ---------- */
     .hero { padding: clamp(4.5rem, 14vh, 8rem) 0 3rem; }
-    .eyebrow { font-family: var(--mono); font-size: 0.8rem; color: var(--cyan); letter-spacing: 0.02em; margin: 0 0 1.1rem; display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.5; }
-    .eyebrow .dot { flex: none; margin-top: 0.42em; }
+    .eyebrow { font-family: var(--mono); font-size: 0.8rem; color: var(--text-2); letter-spacing: 0.02em; margin: 0 0 1.1rem; line-height: 1.5; }
     @media (max-width: 420px) { .eyebrow { font-size: 0.72rem; } }
-    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.6); animation: pulse 2.4s ease-out infinite; }
-    @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(48, 209, 88, 0); } 100% { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0); } }
     h1 {
       font-size: clamp(2.8rem, 11vw, 5rem); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700; margin: 0 0 1.1rem;
       color: var(--text);
-      background: linear-gradient(180deg, #ffffff 25%, #8e8e96 100%);
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
     .focus { font-size: clamp(1.1rem, 3.6vw, 1.4rem); line-height: 1.4; color: var(--text-2); letter-spacing: -0.01em; max-width: 30ch; margin: 0 0 2rem; }
     .pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -123,8 +108,7 @@
 
     /* ---------- Sections ---------- */
     section { padding: 3.5rem 0 0.5rem; scroll-margin-top: 4rem; }
-    h2 { display: flex; align-items: baseline; gap: 0.75rem; font-size: 1.9rem; font-weight: 650; letter-spacing: -0.03em; margin: 0 0 1.5rem; }
-    h2 .idx { font-family: var(--mono); font-size: 0.75rem; font-weight: 400; color: var(--text-3); letter-spacing: 0.08em; }
+    h2 { font-size: 1.9rem; font-weight: 650; letter-spacing: -0.03em; margin: 0 0 1.5rem; }
     .lede { color: var(--text-2); font-size: 1.15rem; line-height: 1.6; letter-spacing: -0.01em; margin: 0; }
     .lede strong { color: var(--text); font-weight: 600; }
 
@@ -135,13 +119,8 @@
       padding: 1.35rem 1.4rem; overflow: hidden;
       transition: border-color 0.25s, background 0.25s, transform 0.25s;
     }
-    .card::before, .row::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(100, 210, 255, 0.11), transparent 45%);
-    }
     .card:hover, .row:hover { border-color: rgba(255, 255, 255, 0.2); background: var(--card-hover); }
-    .card:hover::before, .row:hover::before { opacity: 1; }
-    .kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin: 0 0 0.6rem; }
+    .kicker { font-size: 0.85rem; color: var(--text-3); margin: 0 0 0.5rem; }
     .card h3, .row h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
     .card h3 a { text-decoration: none; }
     .card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; } /* whole card is the link */
@@ -171,7 +150,7 @@
     .more { list-style: none; margin: 0; padding: 0; }
     .more li { padding: 0.95rem 0; border-top: 1px solid var(--line); }
     .more .name { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
-    .more .name:hover { color: var(--cyan); }
+    .more .name:hover { color: var(--accent); }
     .more .tech { font-family: var(--mono); font-size: 0.72rem; color: var(--text-3); margin-left: 0.6rem; }
     .more p { margin: 0.25rem 0 0; color: var(--text-2); font-size: 0.93rem; }
     .more p a { color: var(--text-2); text-underline-offset: 3px; }
@@ -181,8 +160,8 @@
     .rows { display: grid; gap: 0.7rem; }
     .row { padding: 1.1rem 1.4rem 1.1rem 2.4rem; }
     .row::after { content: ""; position: absolute; left: 1.15rem; top: 1.55rem; width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
-    .row[data-state="merged"]::after { background: #a371f7; box-shadow: 0 0 10px rgba(163, 113, 247, 0.6); }
-    .row[data-state="open"]::after { background: #3fb950; box-shadow: 0 0 10px rgba(63, 185, 80, 0.55); }
+    .row[data-state="merged"]::after { background: #a371f7; }
+    .row[data-state="open"]::after { background: #3fb950; }
     .row h3 { font-size: 1.02rem; margin: 0 0 0.15rem; }
     .row .stack { margin: 0 0 0.45rem; }
     .row .link-hint { display: none; }
@@ -212,13 +191,10 @@
     }
     .contact-links a:last-child { border-bottom: 1px solid var(--line); }
     .contact-links a span { font-family: var(--mono); font-size: 0.78rem; color: var(--text-3); font-weight: 400; letter-spacing: 0; }
-    .contact-links a:hover { color: var(--cyan); padding-left: 0.5rem; }
+    .contact-links a:hover { color: var(--accent); padding-left: 0.5rem; }
 
-    footer { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; font-family: var(--mono); font-size: 0.72rem; color: var(--text-3); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    footer { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; font-family: var(--mono); font-size: 0.72rem; color: var(--text-3); }
 
-    /* ---------- Reveal on scroll (only when JS is running) ---------- */
-    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1); }
-    .js .reveal.in { opacity: 1; transform: none; }
   </style>
 </head>
 <body>
@@ -242,7 +218,7 @@
 
   <main id="main">
     <div class="hero" id="top">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Associate Software Engineer, Lockheed Martin</p>
+      <p class="eyebrow">Associate Software Engineer, Lockheed Martin</p>
       <h1>Jared Mahotiere</h1>
       <p class="focus">Low-level and embedded systems, test automation and integration, and AI.</p>
       <div class="pills">
@@ -252,25 +228,25 @@
       </div>
       <div class="trace" aria-hidden="true">
         <canvas id="trace"></canvas>
-        <p><span>telemetry-node</span><span>115200 8N1</span></p>
+        <p><span>simulated signal</span></p>
       </div>
     </div>
 
     <section id="about">
-      <h2><span class="idx">01</span>About</h2>
-      <p class="lede reveal">Associate Software Engineer at <strong>Lockheed Martin</strong> working in systems integration and test automation. Purdue Computer Engineering Technology graduate, previously two <strong>Nucor</strong> internships building production Blazor/.NET tooling for steel mill operations. Interested in low-level systems, embedded work, AI, and open source.</p>
+      <h2>About</h2>
+      <p class="lede">Associate Software Engineer at <strong>Lockheed Martin</strong> working in systems integration and test automation. Purdue Computer Engineering Technology graduate, previously two <strong>Nucor</strong> internships building production Blazor/.NET tooling for steel mill operations. Interested in low-level systems, embedded work, AI, and open source.</p>
     </section>
 
     <section id="experience">
-      <h2><span class="idx">02</span>Experience</h2>
-      <div class="exp reveal">
+      <h2>Experience</h2>
+      <div class="exp">
         <div class="when">Aug 2026 - Present</div>
         <div>
           <h3>Associate Software Engineer, Lockheed Martin</h3>
-          <p>Systems integration and test automation, with a focus on AI and automation tooling.</p>
+          <p>Systems integration and test automation, including AI and automation work.</p>
         </div>
       </div>
-      <div class="exp reveal">
+      <div class="exp">
         <div class="when">2024 &middot; 2025</div>
         <div>
           <h3>Automation Software Engineer Intern, Nucor</h3>
@@ -281,27 +257,27 @@
     </section>
 
     <section id="projects">
-      <h2><span class="idx">03</span>Projects</h2>
+      <h2>Projects</h2>
       <div class="grid">
-        <article class="card reveal">
+        <article class="card">
           <p class="kicker">Test automation</p>
           <h3><a href="https://github.com/jmahotiedu/flight-test-lab" target="_blank" rel="noopener">flight-test-lab</a><span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="desc">Synthetic hardware-in-the-loop-style test lab. A pytest harness launches Python and C++ device simulators, runs requirements-linked nominal, timing, malformed-input, and recovery tests, and keeps logs and JUnit results as evidence.</p>
           <p class="stack">Python &middot; pytest &middot; C++ &middot; CMake &middot; TCP/JSON &middot; CI</p>
         </article>
-        <article class="card reveal">
+        <article class="card">
           <p class="kicker">Systems</p>
           <h3><a href="https://github.com/jmahotiedu/cachekit" target="_blank" rel="noopener">cachekit</a><span class="arrow" aria-hidden="true">&nearr;</span></h3>
-          <p class="desc">Redis-compatible in-memory cache server in C with a select-loop TCP engine, Robin Hood hashing, approximate LRU eviction, TTLs, and RDB-style snapshots. CI runs AddressSanitizer and Valgrind.</p>
+          <p class="desc">Redis-like in-memory cache server in C with a select-loop TCP engine, Robin Hood hashing, approximate LRU eviction, TTLs, and RDB-style snapshots. CI runs AddressSanitizer and Valgrind.</p>
           <p class="stack">C11 &middot; POSIX &middot; TCP &middot; RESP</p>
         </article>
-        <article class="card reveal">
+        <article class="card">
           <p class="kicker">Embedded</p>
           <h3><a href="https://github.com/jmahotiedu/telemetry-node" target="_blank" rel="noopener">telemetry-node</a><span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="desc">Fixed-rate IMU, temperature, and battery logger streaming CRC16-protected binary frames over UART, with a Python decoder and deterministic protocol fixtures checked in CI.</p>
           <p class="stack">ESP32 &middot; FreeRTOS &middot; C &middot; Python</p>
         </article>
-        <article class="card reveal">
+        <article class="card">
           <p class="kicker">Distributed systems</p>
           <h3><a href="https://github.com/jmahotiedu/wf-orch" target="_blank" rel="noopener">workflow-orchestrator</a><span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="desc">Workflow engine with DAG validation, durable run state, idempotent retries, and dead-letter handling. Benchmarked at 25/25 successful runs in 15.94 s.</p>
@@ -309,7 +285,7 @@
         </article>
       </div>
 
-      <details class="reveal">
+      <details>
         <summary>More projects</summary>
         <ul class="more">
           <li>
@@ -346,39 +322,39 @@
     </section>
 
     <section id="pr-contributions">
-      <h2><span class="idx">04</span>Open source</h2>
+      <h2>Open source</h2>
       <div class="rows">
-        <a href="https://github.com/sipeed/picoclaw/pull/213" target="_blank" rel="noopener" class="row reveal">
+        <a href="https://github.com/sipeed/picoclaw/pull/213" target="_blank" rel="noopener" class="row">
           <h3>sipeed/picoclaw #213 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="stack">Go | Provider Architecture | +1,798/-774 | State: Merged</p>
           <p class="desc">Provider protocol-family refactor with compatibility adapters, shared protocol typing, and expanded auth and routing tests.</p>
           <span class="link-hint">Pull request</span>
         </a>
-        <a href="https://github.com/sipeed/picoclaw/pull/56" target="_blank" rel="noopener" class="row reveal">
+        <a href="https://github.com/sipeed/picoclaw/pull/56" target="_blank" rel="noopener" class="row">
           <h3>sipeed/picoclaw #56 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="stack">Go | OAuth Device Flow | State: Merged</p>
           <p class="desc">Fixed device-code auth interval parsing for string and integer polling values, with regression tests.</p>
           <span class="link-hint">Pull request</span>
         </a>
-        <a href="https://github.com/google/langextract/pull/359" target="_blank" rel="noopener" class="row reveal">
+        <a href="https://github.com/google/langextract/pull/359" target="_blank" rel="noopener" class="row">
           <h3>google/langextract #359 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="stack">Python | Gemini Batch Cache | State: Merged</p>
           <p class="desc">Stabilized cache-key hashing for Enum and dataclass serialization, removing a crash path in batch processing.</p>
           <span class="link-hint">Pull request</span>
         </a>
-        <a href="https://github.com/bloomberg/comdb2/pull/5743" target="_blank" rel="noopener" class="row reveal">
+        <a href="https://github.com/bloomberg/comdb2/pull/5743" target="_blank" rel="noopener" class="row">
           <h3>bloomberg/comdb2 #5743 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="stack">C/C++/SQL | SQLite Security Backports | State: Open</p>
           <p class="desc">Backported targeted SQLite security fixes with source-build validation and a published verification matrix.</p>
           <span class="link-hint">Pull request</span>
         </a>
-        <a href="https://github.com/bloomberg/comdb2/pull/5731" target="_blank" rel="noopener" class="row reveal">
+        <a href="https://github.com/bloomberg/comdb2/pull/5731" target="_blank" rel="noopener" class="row">
           <h3>bloomberg/comdb2 #5731 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="stack">Java | JDBC Metadata | State: Open</p>
           <p class="desc">Isolated version lookup from getTables() so active metadata result-set cursors are no longer invalidated.</p>
           <span class="link-hint">Pull request</span>
         </a>
-        <a href="https://github.com/databricks/databricks-sdk-py/pull/1258" target="_blank" rel="noopener" class="row reveal">
+        <a href="https://github.com/databricks/databricks-sdk-py/pull/1258" target="_blank" rel="noopener" class="row">
           <h3>databricks/databricks-sdk-py #1258 <span class="arrow" aria-hidden="true">&nearr;</span></h3>
           <p class="stack">Python | SDK Config Internals | State: Open</p>
           <p class="desc">Fixed Config subclass attribute discovery so inherited ConfigAttribute fields resolve consistently, with regression tests.</p>
@@ -388,8 +364,8 @@
     </section>
 
     <section id="skills">
-      <h2><span class="idx">05</span>Skills</h2>
-      <dl class="skills reveal">
+      <h2>Skills</h2>
+      <dl class="skills">
         <div><dt>Languages</dt><dd>C <span>/</span> C# <span>/</span> Python <span>/</span> TypeScript <span>/</span> Java</dd></div>
         <div><dt>Embedded and systems</dt><dd>ESP32 <span>/</span> FreeRTOS <span>/</span> UART, I2C <span>/</span> Binary protocols <span>/</span> POSIX, TCP</dd></div>
         <div><dt>Test and integration</dt><dd>pytest <span>/</span> xUnit <span>/</span> CMake, CTest <span>/</span> GitHub Actions</dd></div>
@@ -399,8 +375,8 @@
     </section>
 
     <section id="education" class="edu">
-      <h2><span class="idx">06</span>Education</h2>
-      <div class="reveal">
+      <h2>Education</h2>
+      <div >
         <h3>Purdue University</h3>
         <p class="meta">B.S. Electrical Engineering Technology (Computer Engineering Technology) &middot; Minor: Computer &amp; IT &middot; May 2026</p>
         <p class="desc">Coursework: Embedded Digital Systems, Advanced Embedded Digital Systems, DSP, Industrial Controls, Systems Development, Network Engineering.</p>
@@ -412,8 +388,8 @@
     </section>
 
     <section id="contact">
-      <h2><span class="idx">07</span>Contact</h2>
-      <div class="contact-links reveal">
+      <h2>Contact</h2>
+      <div class="contact-links">
         <a href="https://www.linkedin.com/in/jared-mahotiere" target="_blank" rel="noopener">LinkedIn <span>linkedin.com/in/jared-mahotiere</span></a>
         <a href="https://github.com/jmahotiedu" target="_blank" rel="noopener">GitHub <span>github.com/jmahotiedu</span></a>
         <a href="resumes/Jared_Mahotiere_Backend_Resume.pdf?v=20260225" target="_blank" rel="noopener">Resume <span>PDF</span></a>
@@ -424,12 +400,10 @@
 
   <footer>
     <span>&copy; 2026 Jared Mahotiere</span>
-    <span>Hand-built HTML, CSS, and a little JS</span>
   </footer>
 
   <script>
     (function () {
-      var root = document.documentElement;
       var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       /* Tag each pull-request row with its state (read from the card text, so it
@@ -440,34 +414,6 @@
           if (m) el.setAttribute("data-state", m[1].toLowerCase());
         });
       } catch (e) {}
-
-      /* Cursor spotlight on cards */
-      if (window.matchMedia && matchMedia("(hover: hover)").matches) {
-        document.querySelectorAll(".card, .row").forEach(function (el) {
-          el.addEventListener("pointermove", function (e) {
-            var r = el.getBoundingClientRect();
-            el.style.setProperty("--mx", e.clientX - r.left + "px");
-            el.style.setProperty("--my", e.clientY - r.top + "px");
-          });
-        });
-      }
-
-      /* Reveal on scroll. Content stays visible if anything here fails. */
-      try {
-        var items = document.querySelectorAll(".reveal");
-        if (!reduce && "IntersectionObserver" in window) {
-          root.classList.add("js");
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-              if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-            });
-          }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-          items.forEach(function (el, i) {
-            el.style.transitionDelay = (i % 2) * 60 + "ms";
-            io.observe(el);
-          });
-        }
-      } catch (e) { root.classList.remove("js"); }
 
       /* Hero: a live telemetry trace (nod to the ESP32 project) */
       var c = document.getElementById("trace");
@@ -492,13 +438,10 @@
         for (var gx = 0; gx <= w; gx += 40) { ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, h); }
         for (var gy = 0; gy <= 4; gy++) { var yy = Math.round(gy * h / 4) + 0.5; ctx.moveTo(0, yy); ctx.lineTo(w, yy); }
         ctx.stroke();
-        var g = ctx.createLinearGradient(0, 0, w, 0);
-        g.addColorStop(0, "rgba(100,210,255,0.95)"); g.addColorStop(1, "rgba(160,140,255,0.95)");
-        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineJoin = "round";
-        ctx.shadowColor = "rgba(100,210,255,0.55)"; ctx.shadowBlur = 8;
+        ctx.strokeStyle = "rgba(245,245,247,0.8)"; ctx.lineWidth = 1.4; ctx.lineJoin = "round";
         ctx.beginPath();
         for (var x = 0; x <= w; x += 2) { var y = wave(x, t); if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-        ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.stroke();
       }
       function loop(ts) {
         raf = requestAnimationFrame(loop);
