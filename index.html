@@ -99,12 +99,9 @@
     .pill.solid:hover { background: #fff; transform: translateY(-1px); }
 
     .trace { margin-top: 3rem; }
-    .trace canvas {
-      display: block; width: 100%; height: 96px;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    }
-    .trace p { font-family: var(--mono); font-size: 0.7rem; color: var(--text-3); letter-spacing: 0.06em; margin: 0.4rem 0 0; display: flex; justify-content: space-between; }
+    .trace canvas { display: block; width: 100%; height: 144px; }
+    .trace p { font-family: var(--mono); font-size: 0.7rem; color: var(--text-3); letter-spacing: 0.04em; margin: 0.5rem 0 0; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .trace p span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     /* ---------- Sections ---------- */
     section { padding: 3.5rem 0 0.5rem; scroll-margin-top: 4rem; }
@@ -228,7 +225,7 @@
       </div>
       <div class="trace" aria-hidden="true">
         <canvas id="trace"></canvas>
-        <p><span>simulated signal</span></p>
+        <p><span id="trace-note">live: move or scroll. telemetry-node frames, built in your browser</span><span id="trace-count"></span></p>
       </div>
     </div>
 
@@ -415,51 +412,186 @@
         });
       } catch (e) {}
 
-      /* Hero: a live telemetry trace (nod to the ESP32 project) */
+      /* Hero: a live trace of this browser's own signals.
+         Pointer motion, scroll velocity and frame timing are sampled at a fixed
+         50 Hz, packed into telemetry-node frames (docs/protocol.md in that repo),
+         pushed through a byte stream, and only plotted after the parser has found
+         the sync bytes and the CRC-16 has checked out. Nothing leaves the browser.
+         The frame's field names belong to the ESP32 node; here they carry
+         accel_x/y = pointer velocity, accel_z = scroll velocity,
+         gyro_x = sample-timer error (us), temp_raw = frame interval (0.01 ms). */
+
+      /* TN-PROTOCOL-BEGIN (port of telemetry-node host/protocol.py) */
+      var TN_SYNC0 = 0xAA, TN_SYNC1 = 0x55, TN_PAYLOAD = 20, TN_FRAME = 25;
+      function tnCrc16(buf, from, to) {
+        var crc = 0xFFFF;
+        for (var i = from; i < to; i++) {
+          crc ^= buf[i];
+          for (var b = 0; b < 8; b++) crc = (crc & 1) ? ((crc >>> 1) ^ 0xA001) : (crc >>> 1);
+        }
+        return crc & 0xFFFF;
+      }
+      function tnEncode(f) { /* f: {ts, ax, ay, az, gx, gy, gz, temp, vbat} -> Uint8Array(25) */
+        var out = new Uint8Array(TN_FRAME), dv = new DataView(out.buffer);
+        out[0] = TN_SYNC0; out[1] = TN_SYNC1; out[2] = TN_PAYLOAD;
+        dv.setUint32(3, f.ts >>> 0, true);
+        dv.setInt16(7, f.ax, true); dv.setInt16(9, f.ay, true); dv.setInt16(11, f.az, true);
+        dv.setInt16(13, f.gx, true); dv.setInt16(15, f.gy, true); dv.setInt16(17, f.gz, true);
+        dv.setUint16(19, f.temp, true); dv.setUint16(21, f.vbat, true);
+        dv.setUint16(23, tnCrc16(out, 3, 23), true);
+        return out;
+      }
+      function tnDecodeAt(buf, o) { /* frame starts at o; returns fields or null */
+        if (buf[o] !== TN_SYNC0 || buf[o + 1] !== TN_SYNC1 || buf[o + 2] !== TN_PAYLOAD) return null;
+        var dv = new DataView(buf.buffer, buf.byteOffset + o, TN_FRAME);
+        if (tnCrc16(buf, o + 3, o + 23) !== dv.getUint16(23, true)) return null;
+        return { ts: dv.getUint32(3, true), ax: dv.getInt16(7, true), ay: dv.getInt16(9, true), az: dv.getInt16(11, true),
+                 gx: dv.getInt16(13, true), gy: dv.getInt16(15, true), gz: dv.getInt16(17, true),
+                 temp: dv.getUint16(19, true), vbat: dv.getUint16(21, true) };
+      }
+      /* Byte-stream parser: hunts for sync, drops one byte and resyncs on a bad frame. */
+      function TnParser(onFrame) {
+        var rx = new Uint8Array(0);
+        this.ok = 0; this.bad = 0;
+        this.push = function (bytes) {
+          var m = new Uint8Array(rx.length + bytes.length); m.set(rx); m.set(bytes, rx.length); rx = m;
+          var i = 0;
+          while (rx.length - i >= TN_FRAME) {
+            if (rx[i] !== TN_SYNC0 || rx[i + 1] !== TN_SYNC1) { i++; continue; }
+            var f = tnDecodeAt(rx, i);
+            if (f) { this.ok++; onFrame(f); i += TN_FRAME; } else { this.bad++; i++; }
+          }
+          rx = rx.slice(i);
+        };
+      }
+      /* TN-PROTOCOL-END */
+
       var c = document.getElementById("trace");
+      var note = document.getElementById("trace-note");
+      var count = document.getElementById("trace-count");
       if (!c || !c.getContext) return;
       var ctx = c.getContext("2d");
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = 0, h = 0, raf = 0, last = 0, visible = true;
+      var w = 0, h = 0;
+      var HZ = 50, STEP = 1000 / HZ, N = 400;
+      var GUT = 84, LANES = 3;
+      var mono = '10.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 
+      /* Fixture from telemetry-node docs/protocol.md: refuse to claim "live" if the port is wrong. */
+      function hex(b) { var s = ""; for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? "0" : "") + b[i].toString(16); return s; }
+      var selfTest = hex(tnEncode({ ts: 1000, ax: 100, ay: -200, az: 300, gx: 10, gy: 20, gz: -5, temp: 512, vbat: 1024 })) === "aa5514e8030000640038ff2c010a001400fbff00020004449d";
+
+      var hist = { frame: [], ptr: [], scr: [] };
+      var cur = { frame: 0, ptr: 0, scr: 0 };
+      var parser = new TnParser(function (f) {
+        cur.frame = f.temp / 100;
+        cur.ptr = Math.sqrt(f.ax * f.ax + f.ay * f.ay);
+        cur.scr = Math.abs(f.az);
+        hist.frame.push(cur.frame); hist.ptr.push(cur.ptr); hist.scr.push(cur.scr);
+        if (hist.frame.length > N) { hist.frame.shift(); hist.ptr.shift(); hist.scr.shift(); }
+      });
+
+      function clamp16(v) { return v > 32767 ? 32767 : v < -32768 ? -32768 : Math.round(v); }
+
+      /* ---- sensors ---- */
+      var px = 0, py = 0, spx = 0, spy = 0, sScroll = 0;
+      var rafPrev = 0, dtSum = 0, dtN = 0;
+      var lastSample = 0, timer = 0, raf = 0, visible = true, lastDraw = 0, lastCount = 0;
+
+      window.addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
+
+      function sample() {
+        var now = performance.now();
+        if (!lastSample) { lastSample = now; spx = px; spy = py; sScroll = window.scrollY; return; }
+        var dt = now - lastSample, sec = dt / 1000;
+        var scrollY = window.scrollY;
+        var frameMs = dtN ? dtSum / dtN : 0;
+        dtSum = 0; dtN = 0;
+        parser.push(tnEncode({
+          ts: Math.round(now),
+          ax: clamp16((px - spx) / sec), ay: clamp16((py - spy) / sec), az: clamp16((scrollY - sScroll) / sec),
+          gx: clamp16((dt - STEP) * 1000), gy: 0, gz: 0,
+          temp: Math.min(65535, Math.round(frameMs * 100)), vbat: 0
+        }));
+        lastSample = now; spx = px; spy = py; sScroll = scrollY;
+      }
+
+      /* ---- drawing ---- */
       function size() {
         var r = c.getBoundingClientRect();
         w = r.width; h = r.height;
         c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      function wave(x, t) {
-        var u = x / w;
-        return h / 2 + Math.sin(u * 9 + t * 1.1) * h * 0.2 + Math.sin(u * 23 - t * 1.9) * h * 0.07 + Math.sin(u * 51 + t * 3.1) * h * 0.02;
-      }
-      function draw(t) {
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = "rgba(255,255,255,0.05)"; ctx.lineWidth = 1; ctx.beginPath();
-        for (var gx = 0; gx <= w; gx += 40) { ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, h); }
-        for (var gy = 0; gy <= 4; gy++) { var yy = Math.round(gy * h / 4) + 0.5; ctx.moveTo(0, yy); ctx.lineTo(w, yy); }
+      function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }); return b[b.length >> 1]; }
+      function lane(i, name, valueText, series, mode, color) {
+        var laneH = h / LANES, top = i * laneH, pad = 8;
+        var plotTop = top + pad, plotH = laneH - pad * 2, base = plotTop + plotH, x0 = GUT, pw = w - GUT;
+        ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 1; ctx.beginPath();
+        ctx.moveTo(x0, Math.round(base) + 0.5); ctx.lineTo(w, Math.round(base) + 0.5);
+        ctx.moveTo(x0, Math.round(plotTop) + 0.5); ctx.lineTo(w, Math.round(plotTop) + 0.5);
         ctx.stroke();
-        ctx.strokeStyle = "rgba(245,245,247,0.8)"; ctx.lineWidth = 1.4; ctx.lineJoin = "round";
-        ctx.beginPath();
-        for (var x = 0; x <= w; x += 2) { var y = wave(x, t); if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-        ctx.stroke();
-      }
-      function loop(ts) {
-        raf = requestAnimationFrame(loop);
-        if (ts - last < 33) return; /* ~30 fps */
-        last = ts; draw(ts / 1000);
-      }
-      function start() { if (!raf && visible && !reduce && !document.hidden) raf = requestAnimationFrame(loop); }
-      function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
-
-      size(); draw(2);
-      window.addEventListener("resize", function () { size(); draw(2); });
-      if (!reduce) {
-        if ("IntersectionObserver" in window) {
-          new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(c);
+        ctx.font = mono; ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = "#6e6e73"; ctx.fillText(name, 0, plotTop + 10);
+        ctx.fillStyle = "#a1a1a6"; ctx.fillText(valueText, 0, plotTop + 25);
+        if (series.length < 2) return;
+        var lo, hi, i2, v;
+        if (mode === "centered") {
+          var med = median(series), dev = 0;
+          for (i2 = 0; i2 < series.length; i2++) dev = Math.max(dev, Math.abs(series[i2] - med));
+          var half = Math.max(1, dev * 1.15); lo = med - half; hi = med + half;
+        } else {
+          hi = 400; for (i2 = 0; i2 < series.length; i2++) hi = Math.max(hi, series[i2] * 1.1); lo = 0;
         }
-        document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
-        start();
+        ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.lineJoin = "round"; ctx.beginPath();
+        var off = N - series.length;
+        for (i2 = 0; i2 < series.length; i2++) {
+          v = (series[i2] - lo) / (hi - lo);
+          var x = x0 + (off + i2) / (N - 1) * pw, y = base - v * plotH;
+          if (i2 === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
       }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        lane(0, "frame", cur.frame ? cur.frame.toFixed(1) + " ms" : "-", hist.frame, "centered", "rgba(245,245,247,0.9)");
+        lane(1, "pointer", Math.round(cur.ptr) + " px/s", hist.ptr, "zero", "#6cb2ff");
+        lane(2, "scroll", Math.round(cur.scr) + " px/s", hist.scr, "zero", "rgba(245,245,247,0.55)");
+      }
+      function updateCount() {
+        var t = parser.ok.toLocaleString("en-US") + " ok, " + parser.bad + " bad crc";
+        if (t !== lastCount) { count.textContent = t; lastCount = t; }
+      }
+
+      /* ---- loop control ---- */
+      function frame(ts) {
+        raf = requestAnimationFrame(frame);
+        if (rafPrev) { dtSum += ts - rafPrev; dtN++; }
+        rafPrev = ts;
+        if (ts - lastDraw >= 33) { lastDraw = ts; draw(); }
+      }
+      var tick = 0;
+      function start() {
+        if (timer || !visible || document.hidden) return;
+        lastSample = 0; rafPrev = 0; dtSum = 0; dtN = 0;
+        timer = setInterval(function () { sample(); if (++tick % 12 === 0) updateCount(); }, STEP);
+        raf = requestAnimationFrame(frame);
+      }
+      function stop() {
+        if (timer) clearInterval(timer); timer = 0;
+        if (raf) cancelAnimationFrame(raf); raf = 0;
+      }
+
+      size();
+      window.addEventListener("resize", function () { size(); draw(); });
+      if (!selfTest) { note.textContent = "frame self-test failed, trace disabled"; draw(); return; }
+      if (reduce) { note.textContent = "live trace paused (reduced motion)"; draw(); return; }
+      draw();
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(c);
+      }
+      document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+      start();
     })();
   </script>
 </body>
