@@ -100,6 +100,10 @@
 
     .trace { margin-top: 3rem; }
     .trace canvas { display: block; width: 100%; height: 144px; }
+    .trace .opt { margin-top: 0.7rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-family: var(--mono); font-size: 0.7rem; color: var(--text-3); }
+    .trace .opt[hidden] { display: none; }
+    .trace .opt button { font: inherit; letter-spacing: 0.04em; color: var(--text-2); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+    .trace .opt button:hover { background: var(--card-hover); border-color: rgba(255, 255, 255, 0.2); }
     .trace p { font-family: var(--mono); font-size: 0.7rem; color: var(--text-3); letter-spacing: 0.04em; margin: 0.5rem 0 0; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
     .trace p span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -223,9 +227,10 @@
         <a class="pill" href="https://github.com/jmahotiedu" target="_blank" rel="noopener">GitHub</a>
         <a class="pill" href="resumes/Jared_Mahotiere_Backend_Resume.pdf?v=20260225" target="_blank" rel="noopener">Resume</a>
       </div>
-      <div class="trace" aria-hidden="true">
-        <canvas id="trace"></canvas>
+      <div class="trace">
+        <canvas id="trace" aria-hidden="true"></canvas>
         <p><span id="trace-note">live: move or scroll. telemetry-node frames, built in your browser</span><span id="trace-count"></span></p>
+        <div class="opt" id="motion-opt" hidden><button type="button" id="motion-btn">Use motion sensor</button><span id="motion-msg"></span></div>
       </div>
     </div>
 
@@ -417,9 +422,11 @@
          50 Hz, packed into telemetry-node frames (docs/protocol.md in that repo),
          pushed through a byte stream, and only plotted after the parser has found
          the sync bytes and the CRC-16 has checked out. Nothing leaves the browser.
-         The frame's field names belong to the ESP32 node; here they carry
-         accel_x/y = pointer velocity, accel_z = scroll velocity,
-         gyro_x = sample-timer error (us), temp_raw = frame interval (0.01 ms). */
+         The frame's field names belong to the ESP32 node. Here:
+         accel_x/y/z = phone accelerometer in m/s^2 x100 (zero unless the visitor
+         taps "Use motion sensor"; no automatic permission prompt),
+         gyro_x = scroll velocity (px/s, signed), temp_raw = frame interval (0.01 ms),
+         vbat_raw = pointer speed (px/s). gyro_y/z are unused. */
 
       /* TN-PROTOCOL-BEGIN (port of telemetry-node host/protocol.py) */
       var TN_SYNC0 = 0xAA, TN_SYNC1 = 0x55, TN_PAYLOAD = 20, TN_FRAME = 25;
@@ -474,20 +481,27 @@
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var w = 0, h = 0;
       var HZ = 50, STEP = 1000 / HZ, N = 400;
-      var GUT = 84, LANES = 3;
+      var GUT = 84, LANE_H = 48;
+      var coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); /* touch-first device: pointer lane is meaningless */
       var mono = '10.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 
       /* Fixture from telemetry-node docs/protocol.md: refuse to claim "live" if the port is wrong. */
       function hex(b) { var s = ""; for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? "0" : "") + b[i].toString(16); return s; }
       var selfTest = hex(tnEncode({ ts: 1000, ax: 100, ay: -200, az: 300, gx: 10, gy: 20, gz: -5, temp: 512, vbat: 1024 })) === "aa5514e8030000640038ff2c010a001400fbff00020004449d";
 
-      var hist = { frame: [], ptr: [], scr: [] };
-      var cur = { frame: 0, ptr: 0, scr: 0 };
+      var hist = { frame: [], ptr: [], scr: [], mot: [] };
+      var cur = { frame: 0, ptr: 0, scr: 0, mot: 0 };
+      var motionOn = false;
       var parser = new TnParser(function (f) {
         cur.frame = f.temp / 100;
-        cur.ptr = Math.sqrt(f.ax * f.ax + f.ay * f.ay);
-        cur.scr = Math.abs(f.az);
+        cur.ptr = f.vbat;
+        cur.scr = Math.abs(f.gx);
         hist.frame.push(cur.frame); hist.ptr.push(cur.ptr); hist.scr.push(cur.scr);
+        if (motionOn) { /* shake = how far total acceleration is from 1 g */
+          var gx = f.ax / 100, gy = f.ay / 100, gz = f.az / 100;
+          cur.mot = Math.abs(Math.sqrt(gx * gx + gy * gy + gz * gz) - 9.81);
+          hist.mot.push(cur.mot); if (hist.mot.length > N) hist.mot.shift();
+        }
         if (hist.frame.length > N) { hist.frame.shift(); hist.ptr.shift(); hist.scr.shift(); }
       });
 
@@ -500,6 +514,12 @@
 
       window.addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
 
+      var ma = { x: 0, y: 0, z: 0 }, motionSeen = false;
+      function onMotion(e) {
+        var a = e.accelerationIncludingGravity;
+        if (a && a.x != null) { ma.x = a.x; ma.y = a.y; ma.z = a.z; motionSeen = true; }
+      }
+
       function sample() {
         var now = performance.now();
         if (!lastSample) { lastSample = now; spx = px; spy = py; sScroll = window.scrollY; return; }
@@ -509,23 +529,26 @@
         dtSum = 0; dtN = 0;
         parser.push(tnEncode({
           ts: Math.round(now),
-          ax: clamp16((px - spx) / sec), ay: clamp16((py - spy) / sec), az: clamp16((scrollY - sScroll) / sec),
-          gx: clamp16((dt - STEP) * 1000), gy: 0, gz: 0,
-          temp: Math.min(65535, Math.round(frameMs * 100)), vbat: 0
+          ax: motionOn ? clamp16(ma.x * 100) : 0, ay: motionOn ? clamp16(ma.y * 100) : 0, az: motionOn ? clamp16(ma.z * 100) : 0,
+          gx: clamp16((scrollY - sScroll) / sec), gy: 0, gz: 0,
+          temp: Math.min(65535, Math.round(frameMs * 100)),
+          vbat: Math.min(65535, Math.round(Math.sqrt((px - spx) * (px - spx) + (py - spy) * (py - spy)) / sec))
         }));
         lastSample = now; spx = px; spy = py; sScroll = scrollY;
       }
 
       /* ---- drawing ---- */
+      function laneCount() { return (coarse ? 2 : 3) + (motionOn ? 1 : 0); }
       function size() {
+        c.style.height = laneCount() * LANE_H + "px";
         var r = c.getBoundingClientRect();
         w = r.width; h = r.height;
         c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }); return b[b.length >> 1]; }
-      function lane(i, name, valueText, series, mode, color) {
-        var laneH = h / LANES, top = i * laneH, pad = 8;
+      function lane(i, name, valueText, series, mode, color, floor) {
+        var laneH = LANE_H, top = i * laneH, pad = 8;
         var plotTop = top + pad, plotH = laneH - pad * 2, base = plotTop + plotH, x0 = GUT, pw = w - GUT;
         ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 1; ctx.beginPath();
         ctx.moveTo(x0, Math.round(base) + 0.5); ctx.lineTo(w, Math.round(base) + 0.5);
@@ -541,7 +564,7 @@
           for (i2 = 0; i2 < series.length; i2++) dev = Math.max(dev, Math.abs(series[i2] - med));
           var half = Math.max(1, dev * 1.15); lo = med - half; hi = med + half;
         } else {
-          hi = 400; for (i2 = 0; i2 < series.length; i2++) hi = Math.max(hi, series[i2] * 1.1); lo = 0;
+          hi = floor || 400; for (i2 = 0; i2 < series.length; i2++) hi = Math.max(hi, series[i2] * 1.1); lo = 0;
         }
         ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.lineJoin = "round"; ctx.beginPath();
         var off = N - series.length;
@@ -554,9 +577,11 @@
       }
       function draw() {
         ctx.clearRect(0, 0, w, h);
-        lane(0, "frame", cur.frame ? cur.frame.toFixed(1) + " ms" : "-", hist.frame, "centered", "rgba(245,245,247,0.9)");
-        lane(1, "pointer", Math.round(cur.ptr) + " px/s", hist.ptr, "zero", "#6cb2ff");
-        lane(2, "scroll", Math.round(cur.scr) + " px/s", hist.scr, "zero", "rgba(245,245,247,0.55)");
+        var i = 0;
+        lane(i++, "frame", cur.frame ? cur.frame.toFixed(1) + " ms" : "-", hist.frame, "centered", "rgba(245,245,247,0.9)");
+        if (!coarse) lane(i++, "pointer", Math.round(cur.ptr) + " px/s", hist.ptr, "zero", "#6cb2ff");
+        lane(i++, "scroll", Math.round(cur.scr) + " px/s", hist.scr, "zero", coarse ? "#6cb2ff" : "rgba(245,245,247,0.55)");
+        if (motionOn) lane(i++, "shake", cur.mot.toFixed(2) + " m/s\u00b2", hist.mot, "zero", "rgba(245,245,247,0.55)", 1);
       }
       function updateCount() {
         var t = parser.ok.toLocaleString("en-US") + " ok, " + parser.bad + " bad crc";
@@ -574,10 +599,12 @@
       function start() {
         if (timer || !visible || document.hidden) return;
         lastSample = 0; rafPrev = 0; dtSum = 0; dtN = 0;
+        if (motionOn) window.addEventListener("devicemotion", onMotion);
         timer = setInterval(function () { sample(); if (++tick % 12 === 0) updateCount(); }, STEP);
         raf = requestAnimationFrame(frame);
       }
       function stop() {
+        window.removeEventListener("devicemotion", onMotion);
         if (timer) clearInterval(timer); timer = 0;
         if (raf) cancelAnimationFrame(raf); raf = 0;
       }
@@ -592,6 +619,37 @@
       }
       document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
       start();
+
+      /* Opt-in motion sensor: nothing is requested until the visitor taps the button.
+         iOS needs requestPermission() from a tap; Android Chrome just delivers events. */
+      var opt = document.getElementById("motion-opt"), btn = document.getElementById("motion-btn"), msg = document.getElementById("motion-msg");
+      if (opt && btn && coarse && "DeviceMotionEvent" in window) {
+        opt.hidden = false;
+        var setMotion = function (on) {
+          motionOn = on; hist.mot = []; cur.mot = 0;
+          if (!on) window.removeEventListener("devicemotion", onMotion);
+          btn.textContent = on ? "Stop motion sensor" : "Use motion sensor";
+          msg.textContent = on ? "shake or tilt your phone" : "";
+          size(); draw();
+        };
+        var probe = function () {
+          motionSeen = false; window.addEventListener("devicemotion", onMotion);
+          msg.textContent = "waiting for sensor";
+          setTimeout(function () {
+            if (motionSeen) setMotion(true);
+            else { window.removeEventListener("devicemotion", onMotion); msg.textContent = "no motion sensor available here"; }
+          }, 1500);
+        };
+        btn.addEventListener("click", function () {
+          if (motionOn) { setMotion(false); return; }
+          var DME = window.DeviceMotionEvent;
+          if (typeof DME.requestPermission === "function") {
+            DME.requestPermission().then(function (r) {
+              if (r === "granted") probe(); else msg.textContent = "motion access was declined";
+            }).catch(function () { msg.textContent = "motion access unavailable"; });
+          } else probe();
+        });
+      }
     })();
   </script>
 </body>
